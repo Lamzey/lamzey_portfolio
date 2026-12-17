@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lamzey Aribido — Mechatronics Engineer & AI/ML Lecturer</title>
-  
+  <title>Lamzey Aribido — Mechatronics Engineer, Software Engineer &amp; AI/ML Lecturer</title>
+
+  <!-- Brand Icons & PWA Theme Meta (Inline SVG Data URIs for offline & GitHub Pages reliability) -->
+  <meta name="theme-color" content="#120318" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120318'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23B91ED0' stroke-width='3.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF' letter-spacing='1'%3ELA%3C/text%3E%3Ccircle cx='32' cy='6' r='3' fill='%23B91ED0'/%3E%3Ccircle cx='58' cy='32' r='3' fill='%23B91ED0'/%3E%3C/svg%3E" />
+  <link rel="alternate icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120318'/%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23B91ED0' stroke-width='3.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF' letter-spacing='1'%3ELA%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23120318'/%3E%3Cpolygon points='90,20 160,90 90,160 20,90' fill='none' stroke='%23B91ED0' stroke-width='9'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='56' fill='%23FFFFFF' letter-spacing='3'%3ELA%3C/text%3E%3Ccircle cx='90' cy='20' r='7' fill='%23B91ED0'/%3E%3Ccircle cx='160' cy='90' r='7' fill='%23B91ED0'/%3E%3C/svg%3E" />
+  <link rel="mask-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='none' stroke='%23000000' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23000000'%3ELA%3C/text%3E%3C/svg%3E" color="#B91ED0" />
+
   <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,14 +95,70 @@
       border-color: #B91ED0;
       box-shadow: 0 0 20px -4px rgba(185, 30, 208, 0.45);
     }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #5A0B6E, #B91ED0, #e879f9);
+      box-shadow: 0 0 12px rgba(185, 30, 208, 0.8);
+      z-index: 60;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Ambient Orb Floating Animation */
+    @keyframes float-orb {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.75; }
+      50% { transform: translateY(-18px) scale(1.06); opacity: 1; }
+    }
+    .animate-float-orb {
+      animation: float-orb 10s ease-in-out infinite;
+    }
+    .animate-float-orb-delayed {
+      animation: float-orb 13s ease-in-out infinite reverse;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-orb,
+      .animate-float-orb-delayed {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .glass-card:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body class="circuit-bg text-white font-sans antialiased selection:bg-magenta/40 selection:text-white overflow-x-hidden">
 
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Ambient Background Orbs -->
-  <div class="fixed top-[-120px] left-[-120px] w-[420px] h-[420px] rounded-full glow-orb z-0"></div>
-  <div class="fixed top-[35%] right-[-140px] w-[480px] h-[480px] rounded-full glow-orb z-0"></div>
-  <div class="fixed bottom-[-120px] left-[20%] w-[440px] h-[440px] rounded-full glow-orb z-0"></div>
+  <div class="fixed top-[-120px] left-[-120px] w-[420px] h-[420px] rounded-full glow-orb animate-float-orb z-0"></div>
+  <div class="fixed top-[35%] right-[-140px] w-[480px] h-[480px] rounded-full glow-orb animate-float-orb-delayed z-0"></div>
+  <div class="fixed bottom-[-120px] left-[20%] w-[440px] h-[440px] rounded-full glow-orb animate-float-orb z-0"></div>
 
   <!-- Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-lg border-b border-amethyst/40">
@@ -103,8 +166,15 @@
       <div class="flex items-center justify-between h-16 md:h-20">
         <!-- Brand Logo -->
         <a href="#hero" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-magenta to-amethyst flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition">
-            <span class="font-heading font-extrabold text-sm text-white tracking-wider">LA</span>
+          <div class="w-10 h-10 rounded-xl bg-obsidian border border-magenta/60 flex items-center justify-center shadow-glow group-hover:shadow-glow-lg group-hover:border-magenta transition">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="32,6 58,32 32,58 6,32" stroke="#B91ED0" stroke-width="3.5" fill="#2E0539" fill-opacity="0.35" />
+              <circle cx="32" cy="6" r="2.8" fill="#B91ED0" />
+              <circle cx="58" cy="32" r="2.8" fill="#B91ED0" />
+              <circle cx="32" cy="58" r="2.8" fill="#B91ED0" />
+              <circle cx="6" cy="32" r="2.8" fill="#B91ED0" />
+              <text x="32" y="39" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="19" fill="#FFFFFF" letter-spacing="1">LA</text>
+            </svg>
           </div>
           <div class="leading-tight">
             <span class="font-heading font-bold text-base md:text-lg text-white block">Lamzey Aribido</span>
@@ -164,7 +234,7 @@
           </h1>
 
           <p class="font-heading text-lg sm:text-xl lg:text-2xl font-semibold text-purple-100 leading-snug max-w-3xl">
-            Mechatronics Engineer, Software Developer, AI/ML Lecturer &amp; Product Manager
+            Mechatronics Engineer, Software Engineer &amp; AI/ML Lecturer
           </p>
 
           <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -188,13 +258,9 @@
               <svg class="w-4 h-4 text-magenta" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               linkedin.com/in/lamzey-aribido
             </a>
-            <a href="https://www.linkedin.com/company/firatech" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-magenta transition">
-              <svg class="w-4 h-4 text-magenta" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              linkedin.com/company/firatech
-            </a>
             <a href="https://wa.me/233502341465" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-magenta transition">
-              <svg class="w-4 h-4 text-magenta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              +233502341465 (WhatsApp)
+              <svg class="w-4 h-4 text-magenta" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.002c-5.514 0-9.999 4.486-9.999 10.002 0 1.765.462 3.488 1.339 5.004l-1.422 5.192 5.316-1.394c1.466.8 3.113 1.221 4.766 1.221h.004c5.513 0 9.998-4.486 9.998-10.002 0-2.671-1.04-5.182-2.928-7.071-1.889-1.888-4.4-2.929-7.074-2.952zm5.829 14.374c-.246.691-1.434 1.32-1.976 1.402-.496.074-1.124.105-1.815-.114-.419-.133-.957-.31-1.646-.607-2.898-1.251-4.791-4.172-4.936-4.365-.145-.193-1.178-1.568-1.178-2.991s.744-2.121 1.008-2.411c.264-.29.576-.362.768-.362.192 0 .384.002.552.01.177.009.415-.067.649.496.246.591.836 2.043.91 2.19.074.147.123.319.025.512-.098.193-.147.314-.294.483-.147.169-.31.377-.442.507-.147.145-.3.302-.129.596.171.294.761 1.254 1.633 2.031 1.121.999 2.066 1.309 2.36 1.454.294.145.466.121.638-.073.172-.193.738-.861.935-1.156.197-.295.394-.246.664-.147.27.099 1.716.809 2.01.956.294.147.49.22.563.343.073.123.073.713-.173 1.404z"/></svg>
+              +233502341465
             </a>
           </div>
         </div>
@@ -626,13 +692,13 @@
               <span>LinkedIn</span>
             </a>
           <div class="grid sm:grid-cols-2 gap-4 text-sm font-mono pt-2 max-w-xl mx-auto">
-            <a href="https://www.linkedin.com/company/firatech" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-4 rounded-xl bg-ultraviolet/50 border border-amethyst/50 hover:border-magenta text-gray-200 hover:text-white transition">
+            <a href="https://linkedin.com/in/lamzey-aribido/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-4 rounded-xl bg-ultraviolet/50 border border-amethyst/50 hover:border-magenta text-gray-200 hover:text-white transition">
               <svg class="w-5 h-5 text-magenta shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               <span>LinkedIn</span>
             </a>
             <a href="https://wa.me/233502341465" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-4 rounded-xl bg-ultraviolet/50 border border-amethyst/50 hover:border-magenta text-gray-200 hover:text-white transition">
-              <svg class="w-5 h-5 text-magenta shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <span>+233502341465 (WhatsApp)</span>
+              <svg class="w-5 h-5 text-magenta shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.002c-5.514 0-9.999 4.486-9.999 10.002 0 1.765.462 3.488 1.339 5.004l-1.422 5.192 5.316-1.394c1.466.8 3.113 1.221 4.766 1.221h.004c5.513 0 9.998-4.486 9.998-10.002 0-2.671-1.04-5.182-2.928-7.071-1.889-1.888-4.4-2.929-7.074-2.952zm5.829 14.374c-.246.691-1.434 1.32-1.976 1.402-.496.074-1.124.105-1.815-.114-.419-.133-.957-.31-1.646-.607-2.898-1.251-4.791-4.172-4.936-4.365-.145-.193-1.178-1.568-1.178-2.991s.744-2.121 1.008-2.411c.264-.29.576-.362.768-.362.192 0 .384.002.552.01.177.009.415-.067.649.496.246.591.836 2.043.91 2.19.074.147.123.319.025.512-.098.193-.147.314-.294.483-.147.169-.31.377-.442.507-.147.145-.3.302-.129.596.171.294.761 1.254 1.633 2.031 1.121.999 2.066 1.309 2.36 1.454.294.145.466.121.638-.073.172-.193.738-.861.935-1.156.197-.295.394-.246.664-.147.27.099 1.716.809 2.01.956.294.147.49.22.563.343.073.123.073.713-.173 1.404z"/></svg>
+              <span>+233502341465</span>
             </a>
           </div>
         </div>
@@ -788,6 +854,37 @@
       localStorage.setItem('firatech_ils_notes', ilsNotes.value);
       noteSaved.textContent = 'Saved locally';
     });
+
+    // Top Scroll Progress Bar
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+    }, { passive: true });
+
+    // Smooth Scroll-Reveal Animations via IntersectionObserver
+    const revealTargets = document.querySelectorAll('section .glass-card, section h2, section > div > div.mb-12');
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${Math.min((idx % 4) * 60, 180)}ms`;
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealTargets.forEach(el => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach(el => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
